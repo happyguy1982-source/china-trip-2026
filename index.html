@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="sticker">
+<title>2026 跨年中国亲子探险手帐 · 广州·湘西·张家界·长沙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Sticker style tokens */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --primary-soft: #fde8f4;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --secondary-soft: #f1eafb;
+  --tertiary: #0096cc;
+  --tertiary-soft: #e0f5fc;
+  --tangerine: #d96a00;
+  --tangerine-soft: #fff2e2;
+  --error: #c53030;
+  --error-soft: #fdeaea;
+  --on-error: #ffffff;
+
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  --font-headline: 'Noto Sans SC', 'DM Sans', sans-serif;
+  --font-body: 'Noto Sans SC', 'DM Sans', sans-serif;
+  --font-label: 'Noto Sans SC', 'DM Sans', sans-serif;
+
+  --rounded: 1rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+  --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+  --shadow-tangerine: 0 4px 16px rgb(217 106 0 / 0.18);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 3. Shared semantic & scale tokens */
+  --positive: #15803d;
+  --positive-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --focus: var(--primary);
+
+  --display-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.75rem);
+  --headline-size: clamp(1.35rem, 1.12rem + 0.8vw, 1.75rem);
+  --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --label-size: 0.78rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1240px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+.display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--on-surface);
+  margin: 0;
+}
+.display em {
+  font-style: normal;
+  color: var(--primary);
+}
+h2.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+h2.section-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+h3.card-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  color: var(--on-surface);
+  margin: 0;
+}
+.label-kicker {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.section-desc {
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 65ch;
+}
+
+/* Cards & Stickers */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.card-sky { box-shadow: var(--shadow-sky); }
+.card-grape { box-shadow: var(--shadow-grape); }
+.card-tangerine { box-shadow: var(--shadow-tangerine); }
+
+/* Hero Panel */
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge-grape {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+}
+.badge-sky {
+  background: var(--tertiary-soft);
+  color: var(--on-surface);
+}
+.badge-positive {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+.badge-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.hero-sub {
+  color: var(--on-surface-variant);
+  margin: var(--space-md) 0 var(--space-lg) 0;
+  max-width: 62ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Buttons & Chips */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: none;
+  border-radius: var(--rounded-full);
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { transform: var(--pop-scale); }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  box-shadow: none;
+}
+.btn-soft:hover {
+  background: var(--surface-container-high);
+}
+.btn-positive {
+  background: var(--positive);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-sky);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+}
+
+/* Quick Jump Nav */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded-full);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--label-size);
+  border: none;
+  box-shadow: var(--shadow-grape);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.nav-pill:hover {
+  transform: var(--pop-scale);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.kpi-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-pink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.kpi-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+.kpi-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+.kpi-card:nth-child(4) { box-shadow: var(--shadow-tangerine); }
+.kpi-val {
+  font-weight: 900;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+.kpi-val.accent { color: var(--primary); }
+.kpi-progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.kpi-progress-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  transition: width var(--dur-long) var(--ease-bounce);
+}
+.kpi-progress-fill.pink { background: var(--primary); }
+.kpi-progress-fill.grape { background: var(--secondary); }
+
+/* Interactive Route Map Card */
+.route-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-lg);
+}
+.route-map-wrap {
+  width: 100%;
+  min-height: 180px;
+  margin-top: var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  overflow-x: auto;
+}
+.route-node-btn {
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.route-node-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Segmented Filter Controls */
+.segmented-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  background: var(--surface-container-high);
+  padding: var(--space-xs);
+  border-radius: var(--rounded-lg);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: none;
+  border-radius: var(--rounded-full);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.chip:hover {
+  transform: var(--pop-scale);
+  color: var(--on-surface);
+}
+.chip.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+
+/* Day Selector Strip */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.day-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: none;
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 64px;
+  background: var(--surface-container-low);
+  box-shadow: var(--shadow-grape);
+  color: var(--on-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.day-pill:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-pink);
+}
+.day-pill.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink-deep);
+}
+.day-pill.active .day-pill-sub { color: var(--primary-soft); }
+.day-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 800;
+  font-size: var(--label-size);
+}
+.day-pill-sub {
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.stamp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--rounded-full);
+  background: var(--outline-variant);
+  flex-shrink: 0;
+}
+.stamp-dot.done {
+  background: var(--positive);
+  box-shadow: 0 0 0 2px var(--surface-container-low);
+}
+
+/* Explorer Workspace Grid */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Active Day Detail Card */
+.day-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px dashed var(--outline-variant);
+}
+.day-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.time-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container-low);
+  color: var(--secondary);
+  font-weight: 800;
+  font-size: var(--label-size);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-grape);
+}
+.timeline-body h4 {
+  margin: 0 0 4px 0;
+  font-size: var(--body-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.timeline-body p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--on-surface-variant);
+}
+
+/* Special Festival / Ticket Highlight Box inside Day */
+.special-panel {
+  margin-top: var(--space-lg);
+  background: var(--tertiary-soft);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.special-panel.warn {
+  background: var(--warning-soft);
+}
+.special-panel.pink {
+  background: var(--primary-soft);
+}
+.special-panel-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 800;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+.special-list {
+  margin: var(--space-xs) 0 0 0;
+  padding-left: 1.2rem;
+  color: var(--on-surface);
+  font-size: 0.92rem;
+}
+.special-list li + li {
+  margin-top: 4px;
+}
+
+/* Scavenger Hunt Mission Box */
+.mission-box {
+  margin-top: var(--space-lg);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-pink);
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+.mission-box.completed {
+  background: var(--positive-soft);
+  box-shadow: var(--shadow-sky);
+}
+.mission-sticker-slot {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-grape);
+}
+.mission-note-row {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.input-label {
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.pill-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.pill-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.select-input {
+  min-height: 44px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+
+/* Sidebar Cards */
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.passport-ranks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.hotel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+}
+.hotel-row.current {
+  background: var(--primary-soft);
+}
+.hotel-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+/* Scavenger Hunt Badge Grid */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(185px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.sticker-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-grape);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  cursor: pointer;
+  border: none;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.sticker-card:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-pink-deep);
+}
+.sticker-card.locked {
+  opacity: 0.68;
+  box-shadow: none;
+  background: var(--surface-container);
+}
+.sticker-card.unlocked {
+  box-shadow: var(--shadow-pink);
+}
+.sticker-icon-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--rounded-full);
+  background: var(--primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-xs);
+}
+.sticker-card.locked .sticker-icon-wrap {
+  background: var(--surface-container-high);
+  filter: grayscale(0.75);
+}
+
+/* Food Atlas Grid */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.food-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-pink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.food-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.food-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+.food-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* Packing & Climate Split */
+.prep-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.packing-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+.pack-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  min-height: 46px;
+}
+.pack-item.checked {
+  background: var(--positive-soft);
+}
+.pack-check-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  flex: 1;
+}
+.pack-item.checked .pack-label {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+.check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--on-primary);
+}
+.pack-item.checked .check-circle {
+  border-color: var(--positive);
+  background: var(--positive);
+}
+.add-pack-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: end;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 2px dashed var(--outline-variant);
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  min-width: 180px;
+}
+.form-msg {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+  min-height: 1.2em;
+  margin-top: var(--space-xs);
+}
+
+/* Lollipop Temp Chart & Safety Cards */
+.temp-chart-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+.safety-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.safety-card {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--warning-soft);
+  color: var(--on-surface);
+}
+.safety-card.sky { background: var(--tertiary-soft); }
+.safety-card.pink { background: var(--primary-soft); }
+.safety-card h4 {
+  margin: 0 0 4px 0;
+  font-size: var(--body-size);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.safety-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+}
+
+/* Pop celebration keyframe */
+@keyframes stickerPop {
+  0% { transform: scale(0.82); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.pop-animate {
+  animation: stickerPop var(--dur-long) var(--ease-bounce);
+}
+
+footer.sources-footer {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-grape);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-panel { grid-template-columns: 1fr; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .prep-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+  .hero-panel { padding: var(--space-lg); }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: var(--space-xs); }
+  .mission-box { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- HERO HEADER -->
+  <header class="hero-panel">
+    <div>
+      <div class="hero-badges">
+        <span class="badge">2026.12.20 — 2027.01.02</span>
+        <span class="badge badge-grape">8岁小探险家亲子版</span>
+        <span class="badge badge-sky">14天 · 5座城市 · 跨年大冒险</span>
+      </div>
+      <h1 class="display">2026 跨年中国<em>亲子</em>探险手帐</h1>
+      <p class="hero-sub">
+        从吉隆坡飞往羊城广州过圣诞，搭高铁穿越湘西凤凰吊脚楼与芙蓉镇大瀑布，攀登张家界阿凡达奇峰，最后在长沙国金天台倒数跨年！点击下方城市、每天卡片与任务勋章，一起集齐 14 枚专属贴纸吧。
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" onclick="scrollToSection('itinerary-section')">
+          <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+          开始每日探索
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="scrollToSection('badges-section')">
+          <i data-lucide="award" width="18" height="18" aria-hidden="true"></i>
+          我的勋章墙
+        </button>
+        <button type="button" class="btn btn-soft" onclick="exportJournalTxt()">
+          <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+          导出手帐记录
+        </button>
+      </div>
+    </div>
+
+    <!-- Hand-drawn SVG Storybook Family Explorer Illustration -->
+    <div style="display:flex;justify-content:center;align-items:center;">
+      <svg viewBox="0 0 340 240" width="100%" style="max-width:340px;height:auto;" aria-hidden="true">
+        <rect x="14" y="16" width="312" height="208" rx="28" fill="var(--surface-container)" />
+        <!-- Decorative clouds & stars -->
+        <circle cx="62" cy="56" r="22" fill="var(--primary-container)" opacity="0.55" />
+        <circle cx="282" cy="58" r="18" fill="var(--tertiary)" opacity="0.28" />
+        <path d="M55 158 Q110 92 170 124 T288 86" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" />
+        <!-- Mountain peaks (Zhangjiajie) -->
+        <path d="M180 185 L208 98 L230 142 L254 88 L286 185 Z" fill="var(--secondary)" opacity="0.88" />
+        <path d="M214 185 L240 120 L268 185 Z" fill="var(--tertiary)" opacity="0.82" />
+        <!-- Canton Tower silhouette -->
+        <path d="M84 185 Q96 135 90 88 L98 88 Q92 135 104 185 Z" fill="var(--primary)" />
+        <line x1="94" y1="62" x2="94" y2="88" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+        <!-- Cute Little Panda / Explorer Face Sticker -->
+        <circle cx="158" cy="142" r="34" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3" />
+        <circle cx="134" cy="116" r="11" fill="var(--on-surface)" />
+        <circle cx="182" cy="116" r="11" fill="var(--on-surface)" />
+        <ellipse cx="145" cy="138" rx="7" ry="9" fill="var(--on-surface)" />
+        <ellipse cx="171" cy="138" rx="7" ry="9" fill="var(--on-surface)" />
+        <circle cx="146" cy="136" r="2.5" fill="var(--surface-container-low)" />
+        <circle cx="170" cy="136" r="2.5" fill="var(--surface-container-low)" />
+        <circle cx="135" cy="150" r="5" fill="var(--primary-container)" />
+        <circle cx="181" cy="150" r="5" fill="var(--primary-container)" />
+        <path d="M153 149 Q158 156 163 149" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Explorer Hat -->
+        <path d="M138 112 Q158 92 178 112 Z" fill="var(--tangerine)" stroke="var(--on-surface)" stroke-width="2.5" />
+        <rect x="132" y="110" width="52" height="7" rx="3.5" fill="var(--primary)" />
+        <!-- Little Airplane -->
+        <g transform="translate(268 48) rotate(-14)">
+          <path d="M0 10 L26 2 L16 14 L24 22 L12 17 L4 22 L8 13 Z" fill="var(--primary)" />
+        </g>
+        <!-- Lantern -->
+        <rect x="44" y="114" width="22" height="26" rx="10" fill="var(--tangerine)" />
+        <line x1="55" y1="104" x2="55" y2="114" stroke="var(--on-surface)" stroke-width="2" />
+        <line x1="55" y1="140" x2="55" y2="148" stroke="var(--primary)" stroke-width="2" />
+      </svg>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION -->
+  <nav class="section-nav" aria-label="手帐快捷导航">
+    <button type="button" class="nav-pill" onclick="scrollToSection('itinerary-section')">
+      <i data-lucide="calendar-days" width="16" height="16" aria-hidden="true"></i> 每日日程卡片
+    </button>
+    <button type="button" class="nav-pill" onclick="scrollToSection('badges-section')">
+      <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i> 14枚探险勋章
+    </button>
+    <button type="button" class="nav-pill" onclick="scrollToSection('food-section')">
+      <i data-lucide="utensils" width="16" height="16" aria-hidden="true"></i> 必吃美食图鉴
+    </button>
+    <button type="button" class="nav-pill" onclick="scrollToSection('prep-section')">
+      <i data-lucide="luggage" width="16" height="16" aria-hidden="true"></i> 行李清单与安全预警
+    </button>
+  </nav>
+
+  <!-- KPI SUMMARY BAR -->
+  <section class="kpi-grid" aria-label="旅程进度总览">
+    <div class="kpi-card">
+      <span class="label-kicker">跨年路线跨度</span>
+      <span class="kpi-val">14 天 · 5 城</span>
+      <span class="label-kicker">吉隆坡 ⇄ 粤湘精华环线</span>
+    </div>
+    <div class="kpi-card">
+      <span class="label-kicker">探险勋章 (SCAVENGER HUNT)</span>
+      <span class="kpi-val accent" id="kpi-badges-text">0 / 14</span>
+      <div class="kpi-progress-track">
+        <div class="kpi-progress-fill pink" id="kpi-badges-bar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <span class="label-kicker">美食打卡图鉴</span>
+      <span class="kpi-val" id="kpi-food-text">0 / 16</span>
+      <div class="kpi-progress-track">
+        <div class="kpi-progress-fill grape" id="kpi-food-bar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <span class="label-kicker">行李打包进度</span>
+      <span class="kpi-val" id="kpi-pack-text">0 / 20</span>
+      <div class="kpi-progress-track">
+        <div class="kpi-progress-fill" id="kpi-pack-bar" style="width: 0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ROUTE MAP -->
+  <section class="route-card" aria-label="14天路线地图">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+      <div>
+        <span class="label-kicker">点击站点直达该城市日程</span>
+        <h2 class="section-title">跨年高铁与航线<em>探险地图</em></h2>
+      </div>
+      <span class="badge badge-sky">飞机 + 高铁 G6092 + 高铁 G6431</span>
+    </div>
+    <div class="route-map-wrap">
+      <svg viewBox="0 0 880 148" width="100%" style="min-width:640px;height:auto;display:block;" role="img" aria-label="吉隆坡到广州、凤凰、芙蓉镇、张家界、长沙再回吉隆坡的路线图">
+        <!-- Route curve -->
+        <path d="M62 82 Q145 36 225 76 T385 68 T525 84 T675 56 T815 84" fill="none" stroke="var(--outline-variant)" stroke-width="7" stroke-linecap="round" />
+        <path d="M62 82 Q145 36 225 76 T385 68 T525 84 T675 56 T815 84" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="10 7" stroke-linecap="round" />
+
+        <!-- Stop 1: KL -->
+        <g class="route-node-btn" onclick="jumpToCity('all', 1)">
+          <circle cx="62" cy="82" r="16" fill="var(--secondary)" />
+          <text x="62" y="87" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">KL</text>
+          <text x="62" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">吉隆坡出发</text>
+          <text x="62" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.20 早班机</text>
+        </g>
+
+        <!-- Stop 2: Guangzhou -->
+        <g class="route-node-btn" onclick="jumpToCity('gz', 1)">
+          <circle cx="225" cy="76" r="20" fill="var(--primary)" />
+          <text x="225" y="81" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="800">广州</text>
+          <text x="225" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">广州·长隆</text>
+          <text x="225" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.20–12.24 (5天)</text>
+        </g>
+
+        <!-- Stop 3: Fenghuang -->
+        <g class="route-node-btn" onclick="jumpToCity('xx', 6)">
+          <circle cx="385" cy="68" r="18" fill="var(--tangerine)" />
+          <text x="385" y="73" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">凤凰</text>
+          <text x="385" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">凤凰古城</text>
+          <text x="385" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.25 G6092</text>
+        </g>
+
+        <!-- Stop 4: Furong -->
+        <g class="route-node-btn" onclick="jumpToCity('xx', 7)">
+          <circle cx="525" cy="84" r="18" fill="var(--tertiary)" />
+          <text x="525" y="89" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">芙蓉</text>
+          <text x="525" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">芙蓉镇瀑布</text>
+          <text x="525" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.26 非遗夜秀</text>
+        </g>
+
+        <!-- Stop 5: Zhangjiajie -->
+        <g class="route-node-btn" onclick="jumpToCity('zjj', 8)">
+          <circle cx="675" cy="56" r="20" fill="var(--secondary)" />
+          <text x="675" y="61" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="800">张家界</text>
+          <text x="675" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">天门山·武陵源</text>
+          <text x="675" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.27–12.30 (4天)</text>
+        </g>
+
+        <!-- Stop 6: Changsha -->
+        <g class="route-node-btn" onclick="jumpToCity('cs', 12)">
+          <circle cx="815" cy="84" r="20" fill="var(--primary)" />
+          <text x="815" y="89" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="800">长沙</text>
+          <text x="815" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="800">跨年·回吉隆坡</text>
+          <text x="815" y="134" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10">12.31–1.2 返程</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECTION 1: DAILY ITINERARY EXPLORER -->
+  <section id="itinerary-section" aria-label="每日日程探索">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);margin-bottom:var(--space-md);">
+      <div>
+        <span class="label-kicker">DAY BY DAY EXPLORER</span>
+        <h2 class="section-title">每日日程探索与<em>打卡任务</em></h2>
+        <p class="section-desc">按城市筛选或直接点选每天卡片，查看详细路线、官方演出/索道方案及8岁小朋友专属任务卡。</p>
+      </div>
+      <div class="segmented-bar" role="tablist" aria-label="按城市筛选日期" id="city-filter-bar">
+        <button type="button" class="chip active" onclick="setCityFilter('all')" id="city-btn-all">全部 14 天</button>
+        <button type="button" class="chip" onclick="setCityFilter('gz')" id="city-btn-gz">广州 (12.20–24)</button>
+        <button type="button" class="chip" onclick="setCityFilter('xx')" id="city-btn-xx">凤凰·芙蓉 (12.25–26)</button>
+        <button type="button" class="chip" onclick="setCityFilter('zjj')" id="city-btn-zjj">张家界 (12.27–30)</button>
+        <button type="button" class="chip" onclick="setCityFilter('cs')" id="city-btn-cs">长沙·返程 (12.31–1.2)</button>
+      </div>
+    </div>
+
+    <!-- 14 Day Pills Strip -->
+    <div class="day-strip" id="day-strip"></div>
+
+    <!-- Workspace: Active Day Card + Explorer Passport & Hotel Sidebar -->
+    <div class="workspace-grid" style="margin-top:var(--space-lg);">
+      <article class="card" id="day-detail-card" aria-live="polite"></article>
+
+      <aside class="sidebar-stack" style="display:flex;">
+        <!-- Kid Explorer Passport -->
+        <div class="card card-grape">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <div>
+              <span class="label-kicker">8岁小探险家护照</span>
+              <h3 class="card-title" id="passport-rank-title">见习小旅人</h3>
+            </div>
+            <span class="badge badge-grape" id="passport-count-badge">0 / 14 勋章</span>
+          </div>
+          <div class="kpi-progress-track" style="margin-top:var(--space-md);">
+            <div class="kpi-progress-fill pink" id="passport-bar" style="width:0%"></div>
+          </div>
+          <p style="margin:var(--space-sm) 0 0 0;font-size:0.9rem;color:var(--on-surface-variant);" id="passport-next-hint">
+            完成每天的任务卡就能集齐贴纸，集满 14 枚解锁“跨年大满贯小英雄”称号！
+          </p>
+          <div class="passport-ranks" id="passport-ranks"></div>
+        </div>
+
+        <!-- Contextual Day Safety & Weather Alert -->
+        <div class="card card-sky" id="day-alert-sidebar"></div>
+
+        <!-- Confirmed Hotel Ledger -->
+        <div class="card">
+          <span class="label-kicker">已确认住宿与早餐速查</span>
+          <h3 class="card-title" style="margin-top:2px;">14天安心落脚点</h3>
+          <div class="hotel-list" id="hotel-ledger"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SCAVENGER HUNT BADGE COLLECTION -->
+  <section id="badges-section" class="card card-grape" aria-label="亲子探险勋章收集墙">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);">
+      <div>
+        <span class="label-kicker">SCAVENGER HUNT STICKER BOOK</span>
+        <h2 class="section-title">14枚亲子探险<em>勋章收集墙</em></h2>
+        <p class="section-desc">点击任意贴纸卡片即可跳转到对应日程，或直接点击“点亮勋章”帮小朋友盖章收藏！</p>
+      </div>
+      <span class="badge" id="badge-wall-status">已点亮 0 / 14 枚</span>
+    </div>
+    <div class="badge-grid" id="badge-grid"></div>
+  </section>
+
+  <!-- SECTION 3: FOOD ATLAS -->
+  <section id="food-section" aria-label="亲子美食图鉴">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--space-md);">
+      <div>
+        <span class="label-kicker">FAMILY FOOD ATLAS</span>
+        <h2 class="section-title">粤湘沿途<em>美食图鉴</em></h2>
+        <p class="section-desc">精选自行程单上的老字号早茶、西华路小吃、湘西特色菜与长沙夜市，标注辣度方便带8岁孩子点菜。</p>
+      </div>
+      <div class="segmented-bar" id="food-filter-bar">
+        <button type="button" class="chip active" onclick="setFoodFilter('all')" id="food-btn-all">全部美食</button>
+        <button type="button" class="chip" onclick="setFoodFilter('gz')" id="food-btn-gz">广州早茶·小吃</button>
+        <button type="button" class="chip" onclick="setFoodFilter('xx')" id="food-btn-xx">凤凰·芙蓉</button>
+        <button type="button" class="chip" onclick="setFoodFilter('zjj')" id="food-btn-zjj">张家界土菜</button>
+        <button type="button" class="chip" onclick="setFoodFilter('cs')" id="food-btn-cs">长沙湘菜·茶饮</button>
+      </div>
+    </div>
+    <div class="food-grid" id="food-grid"></div>
+  </section>
+
+  <!-- SECTION 4: PACKING CHECKLIST & CLIMATE/SAFETY ALERTS -->
+  <section id="prep-section" class="prep-grid" aria-label="互动行李清单与气温安全预警">
+    <!-- Packing Checklist -->
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--space-sm);">
+        <div>
+          <span class="label-kicker">INTERACTIVE PACKING LIST</span>
+          <h2 class="section-title">亲子出行<em>行李备忘录</em></h2>
+        </div>
+        <div style="display:flex;gap:var(--space-xs);align-items:center;">
+          <span class="badge badge-positive" id="pack-badge-summary">0 / 20 已装袋</span>
+          <button type="button" class="btn btn-soft btn-sm" id="reset-pack-btn" onclick="resetPackingChecklist(this)">清空勾选</button>
+        </div>
+      </div>
+
+      <div class="segmented-bar" style="margin-top:var(--space-md);" id="pack-filter-bar">
+        <button type="button" class="chip active" onclick="setPackCategory('all')" id="pack-cat-all">全部</button>
+        <button type="button" class="chip" onclick="setPackCategory('docs')" id="pack-cat-docs">证件金融</button>
+        <button type="button" class="chip" onclick="setPackCategory('clothes')" id="pack-cat-clothes">双季衣物</button>
+        <button type="button" class="chip" onclick="setPackCategory('kid')" id="pack-cat-kid">8岁宝贝</button>
+        <button type="button" class="chip" onclick="setPackCategory('gear')" id="pack-cat-gear">医药数码</button>
+      </div>
+
+      <div class="packing-list" id="packing-list"></div>
+
+      <form class="add-pack-form" onsubmit="addCustomPackItem(event)">
+        <div class="form-field">
+          <label for="new-pack-input" class="input-label">添加自定义物品</label>
+          <input type="text" id="new-pack-input" class="pill-input" placeholder="例如：小朋友最爱的毛绒玩具">
+        </div>
+        <div class="form-field" style="flex:0 0 auto;min-width:130px;">
+          <label for="new-pack-cat" class="input-label">分类</label>
+          <select id="new-pack-cat" class="select-input">
+            <option value="kid">8岁宝贝</option>
+            <option value="clothes">双季衣物</option>
+            <option value="docs">证件金融</option>
+            <option value="gear">医药数码</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="plus" width="18" height="18" aria-hidden="true"></i> 添加
+        </button>
+      </form>
+      <div class="form-msg" id="pack-form-msg" aria-live="polite"></div>
+    </div>
+
+    <!-- Climate & Safety Alerts -->
+    <div class="card card-tangerine">
+      <span class="label-kicker">WEATHER &amp; SAFETY RADAR</span>
+      <h2 class="section-title">跨区温差与<em>安全提示</em></h2>
+      <p class="section-desc">从 32°C 吉隆坡直奔 0°C 张家界山顶！看懂温差棒棒糖图，做好防寒防滑准备。</p>
+
+      <!-- Lollipop Temperature Range Chart (Sticker Style #5) -->
+      <div class="temp-chart-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-xs);">
+          <span class="label-kicker">12月下旬–1月初各地参考气温 (°C)</span>
+          <span class="label-kicker">低温 ── 高温</span>
+        </div>
+        <svg viewBox="0 0 400 175" width="100%" style="height:auto;display:block;" role="img" aria-label="广州12至20度，凤凰芙蓉3至10度，张家界山顶0至6度，长沙4至11度的温度区间图">
+          <!-- Dashed Gridlines -->
+          <line x1="108" y1="20" x2="108" y2="152" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+          <line x1="208" y1="20" x2="208" y2="152" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+          <line x1="308" y1="20" x2="308" y2="152" stroke="var(--outline-variant)" stroke-dasharray="4 4" />
+          <text x="108" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">0°C</text>
+          <text x="208" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">10°C</text>
+          <text x="308" y="168" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="600">20°C</text>
+
+          <!-- Row 1: Guangzhou 12-20 -->
+          <text x="8" y="42" fill="var(--on-surface)" font-size="12" font-weight="700">广州·长隆</text>
+          <line x1="228" y1="38" x2="308" y2="38" stroke="var(--data-1)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="228" cy="38" r="6" fill="var(--data-1)" />
+          <circle cx="308" cy="38" r="6" fill="var(--data-1)" />
+          <text x="322" y="42" fill="var(--primary)" font-size="12" font-weight="800">12–20°C</text>
+
+          <!-- Row 2: Fenghuang/Furong 3-10 -->
+          <text x="8" y="76" fill="var(--on-surface)" font-size="12" font-weight="700">凤凰·芙蓉</text>
+          <line x1="138" y1="72" x2="208" y2="72" stroke="var(--data-3)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="138" cy="72" r="6" fill="var(--data-3)" />
+          <circle cx="208" cy="72" r="6" fill="var(--data-3)" />
+          <text x="222" y="76" fill="var(--on-surface)" font-size="12" font-weight="800">3–10°C</text>
+
+          <!-- Row 3: Zhangjiajie Peak 0-6 -->
+          <text x="8" y="110" fill="var(--on-surface)" font-size="12" font-weight="700">张家界山顶</text>
+          <line x1="108" y1="106" x2="168" y2="106" stroke="var(--data-2)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="108" cy="106" r="6" fill="var(--data-2)" />
+          <circle cx="168" cy="106" r="6" fill="var(--data-2)" />
+          <text x="182" y="110" fill="var(--secondary)" font-size="12" font-weight="800">0–6°C 结霜预警</text>
+
+          <!-- Row 4: Changsha 4-11 -->
+          <text x="8" y="144" fill="var(--on-surface)" font-size="12" font-weight="700">长沙市区</text>
+          <line x1="148" y1="140" x2="218" y2="140" stroke="var(--data-4)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="148" cy="140" r="6" fill="var(--data-4)" />
+          <circle cx="218" cy="140" r="6" fill="var(--data-4)" />
+          <text x="232" y="144" fill="var(--on-surface)" font-size="12" font-weight="800">4–11°C</text>
+        </svg>
+      </div>
+
+      <div class="safety-stack">
+        <div class="safety-card">
+          <h4><i data-lucide="snowflake" width="17" height="17" aria-hidden="true"></i> 高山栈道防滑与C线检修提示</h4>
+          <p>12.27 天门山高山索道施工检修，官方仅开放双程快线 C 线；山顶海拔 1518 米风大易结霜，芙蓉镇瀑布石板常年湿滑，全家务必穿防滑运动鞋。</p>
+        </div>
+        <div class="safety-card sky">
+          <h4><i data-lucide="alert-triangle" width="17" height="17" aria-hidden="true"></i> 金鞭溪野生猕猴“三不”法则</h4>
+          <p>12.30 漫步金鞭溪会遇见成群猕猴：不提透明塑料袋、不外露水果零食（长隆也禁带水果入园）、不直视或逗弄猴子，拍照保持安全距离。</p>
+        </div>
+        <div class="safety-card pink">
+          <h4><i data-lucide="shield-alert" width="17" height="17" aria-hidden="true"></i> 跨年人潮与 121cm 儿童票核验</h4>
+          <p>8岁宝贝身高 121cm 需买张家界/景区儿童优惠票，入园带好护照方便身高核验；12.31 晚五一广场及 IFS 跨年人流密集，请给孩子佩戴防走失手环并紧握双手。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sources-footer">
+    <div>
+      <strong>手帐资料来源：</strong> 依据《China 2026》与《Copy of China 2026》家庭行程规划表、门票细账及芙蓉镇官方演出时间表整理制作。
+    </div>
+    <div id="sync-status-label">所有打卡与清单自动保存在本地手帐中</div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+/* =========================================================
+   DATA: 14-DAY ITINERARY (Strictly from Copy of China 2026)
+   ========================================================= */
+const DAYS_DATA = [
+  {
+    day: 1,
+    date: `12.20 (日)`,
+    cityId: `gz`,
+    cityLabel: `广州`,
+    title: `吉隆坡飞抵广州 · 花城广场初遇小蛮腰`,
+    temp: `13–20°C 晴朗微凉`,
+    hotel: `亚朵酒店-五羊邨地铁站（含早餐）`,
+    hotelNote: `连续3晚 · 参考总价 747（PBB Visa）`,
+    ticketNote: `航班 09:25–13:35 飞抵白云机场；打车/地铁约 15:00 抵达酒店`,
+    alertTitle: `抵达日小贴士`,
+    alertBody: `从炎热吉隆坡抵达广州，出机场先给孩子穿一件长袖卫衣或轻薄外套；晚上海心沙江边微风较凉。`,
+    timeline: [
+      { time: `09:25–13:35`, title: `吉隆坡 → 广州白云机场`, desc: `乘早班机抵达广州，过关约30–60分钟，乘地铁或网约车前往五羊邨亚朵酒店办理入住休整。` },
+      { time: `15:30–17:30`, title: `东山口 City Walk · 庙前西街`, desc: `逛文艺红砖洋楼与复古小店，尝东山口葱油饼、一记面馆、芬芳甜品或点一杯混果汁外卖。` },
+      { time: `18:00–19:15`, title: `晚餐：老广味初体验`, desc: `备选「简·东山小厨家常菜」「大鸽饭」，或点都德/陶陶居品尝红米肠、艇仔粥、虾饺。` },
+      { time: `19:30–21:30`, title: `花城广场 → 海心沙音乐喷泉 & 广州塔夜景`, desc: `从珠江新城站沿花城广场散步至海心沙亚运看台看音乐喷泉（19:30 / 20:30 / 21:30），打卡麦当劳广州塔餐厅及小武兔旗舰店机位；可乘有轨电车去珠江琶醍吹江风，偶遇 K11 不止微醺节。` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `小蛮腰追光者`,
+      task: `在花城广场找到会变色的“小蛮腰”广州塔，在海心沙看一场跟着音乐跳舞的喷泉！`,
+      stickerKey: `tower`
+    }
+  },
+  {
+    day: 2,
+    date: `12.21 (一)`,
+    cityId: `gz`,
+    cityLabel: `广州`,
+    title: `西关风情漫游 · 陈家祠、沙面与永庆坊`,
+    temp: `12–20°C 舒适宜人`,
+    hotel: `亚朵酒店-五羊邨地铁站（含早餐）`,
+    hotelNote: `第2晚 · 交通以地铁1号线为主`,
+    ticketNote: `陈家祠成人10元 / 儿童半价5元；沙面与永庆坊免费；活字印刷体验约50元`,
+    alertTitle: `西关漫步提示`,
+    alertBody: `今天步数较多，给小朋友穿舒适运动鞋；陈家祠屋顶雕塑细节极多，可以带小望远镜找故事人物。`,
+    timeline: [
+      { time: `09:30–11:30`, title: `上午：陈家祠岭南建筑博物馆`, desc: `看“三雕两塑一铸”屋顶立体神话雕塑，让孩子在房檐上找孙悟空与关公故事。` },
+      { time: `12:00–14:30`, title: `中午：清平饭店 + 沙面欧陆风情岛`, desc: `品尝清平白切鸡或泮溪酒家；午后漫步沙面岛150多栋欧陆建筑、露德圣母堂与百年洋楼星巴克，在古樟树大草坪奔跑拍照。` },
+      { time: `17:30–20:30`, title: `晚上：永庆坊（李小龙祖居 · 月亮桥 · 恩宁路）`, desc: `夜游唯美月亮桥倒影，在活字印刷体验馆亲手排字印一首诗带回家！沿途品尝虾籽记云吞面、陈添记鱼皮、南信双皮奶、鸡蛋仔或粤辉湛江鸡。` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `小小活字印刷匠`,
+      task: `在永庆坊活字印刷馆亲手印出一张作品，并在陈家祠屋顶找出至少 3 个古装人物雕塑！`,
+      stickerKey: `stamp`
+    }
+  },
+  {
+    day: 3,
+    date: `12.22 (二)`,
+    cityId: `gz`,
+    cityLabel: `广州`,
+    title: `广州酒家早茶 · 万国奥特莱斯 & 北京路夜游`,
+    temp: `13–21°C 晴暖`,
+    hotel: `亚朵酒店-五羊邨地铁站（含早餐）`,
+    hotelNote: `第3晚（明晚移师番禺）`,
+    ticketNote: `北京路千年古道遗址、大佛寺夜景均免费开放`,
+    alertTitle: `购物与伴手礼提示`,
+    alertBody: `万国奥特莱斯在江南西站附近，运动鞋与童装折扣力度大；莲香楼总店适合顺手买鸡仔饼、老婆饼当伴手礼。`,
+    timeline: [
+      { time: `08:30–10:30`, title: `早：广州酒家（文昌店）+ 莲香楼总店`, desc: `体验广式“一盅两件”早茶魅力，顺路逛莲香楼总店饼家买点心手信。` },
+      { time: `11:00–16:00`, title: `白天：万国奥特莱斯淘宝 + 江南西午餐`, desc: `在万国奥特莱斯淘运动鞋与亲子装；午餐打卡民记煲仔饭（江南西店 10:30–15:00）。` },
+      { time: `18:00–21:00`, title: `晚上：北京路步行街千年古道 + 大佛寺灯光`, desc: `低头看玻璃盖板下宋代至民国的千年古道遗址，仰望金碧辉煌的大佛寺夜景；晚餐备选万年酒楼胜记烧鹅、海韵烧鹅、银记肠粉或大鸽饭。` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `千年古道探秘者`,
+      task: `站在北京路透明玻璃上数一数地下叠了几个朝代的石板路，夜晚打卡发光的大佛寺！`,
+      stickerKey: `temple`
+    }
+  },
+  {
+    day: 4,
+    date: `12.23 (三)`,
+    cityId: `gz`,
+    cityLabel: `广州`,
+    title: `儿童公园 · 圣诞商圈市集 & 移师番禺`,
+    temp: `13–20°C 多云`,
+    hotel: `丽怡酒店（广州万博长隆旅游度假区店）`,
+    hotelNote: `连续2晚（无早餐）· 参考总价 286（PBB Visa）`,
+    ticketNote: `晚上退房移师广州南站/番禺万博附近，方便明早冲长隆！`,
+    alertTitle: `换酒店行李小贴士`,
+    alertBody: `下午逛街前先整理好行李寄存在五羊邨酒店或打车带往番禺；如想顺便配眼镜，正佳广场与天环广场均有 JINS 睛姿（30分钟可取）。`,
+    timeline: [
+      { time: `09:30–12:00`, title: `上午：广州市儿童公园 & 服装商圈 / 圣诞市集`, desc: `先带娃去广州市儿童公园畅玩，接着逛 apM时代国际、汇美国际、UUS服装批发市场及凯德广场·云尚圣诞市集。` },
+      { time: `12:30–14:00`, title: `中午：西华路美食扫街`, desc: `品尝文记手工河粉、食盈碗仔翅、哥林多三文治、侨美食家乳鸽或正佳广场小荔园豉油鸡/禄运茶居。` },
+      { time: `14:30–17:30`, title: `下午：天环 Parc Central · 天河城 · 时尚天河`, desc: `打卡天环广场户外圣诞美陈装置，逛天河城与时尚天河地下城（正佳5楼还有专门童装区）。` },
+      { time: `18:30–21:00`, title: `晚上：移师番禺丽怡酒店 + 四海城圣诞装饰`, desc: `办理番禺万博长隆酒店入住后，漫步四海城看超梦幻圣诞夜景，养精蓄锐准备明天的动物世界！` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `圣诞星光猎人`,
+      task: `在天环广场或四海城找到一棵最闪亮的圣诞树拍下亲子合照，并在儿童公园挑战一个新游乐设施！`,
+      stickerKey: `xmas`
+    }
+  },
+  {
+    day: 5,
+    date: `12.24 (四)`,
+    cityId: `gz`,
+    cityLabel: `广州`,
+    title: `长隆野生动物世界 · 平安夜国际大马戏`,
+    temp: `13–21°C 晴暖舒适`,
+    hotel: `丽怡酒店（广州万博长隆旅游度假区店）`,
+    hotelNote: `第2晚 · 距长隆与广州南站极近`,
+    ticketNote: `特定日门票成人约400元 / 儿童(1–1.5m)约280元（含小火车与空中缆车）`,
+    alertTitle: `入园安检与取号贴士`,
+    alertBody: `动物园禁止自带水果、面包等投喂食物，可带饮用水；长颈鹿投喂树枝园内约30元/把。17:00 记得在大众点评提前取号「大鸽饭（汉溪长隆店）」！`,
+    timeline: [
+      { time: `07:30–09:00`, title: `早餐：长隆香江酒店·香江中餐厅`, desc: `早起享用丰盛粤式早茶，9:30 开园准时从「北门」冲入动物世界！` },
+      { time: `09:30–13:00`, title: `北门小火车 → 侏罗纪森林 → 白虎跳水 → 熊猫餐厅`, desc: `先坐小火车穿越五大洲看散养长颈鹿与斑马；打卡恐龙模型、看白虎跳水，中午在熊猫餐厅与全球唯一大熊猫三胞胎“萌萌帅帅酷酷”共进午餐。` },
+      { time: `13:30–17:00`, title: `考拉园 → 投喂长颈鹿 → 空中缆车环园 → 南门出`, desc: `亲手喂长颈鹿吃树叶，从熊猫乐园站乘坐高空缆车环园俯瞰整个森林，17:00 从南门 C 站台坐接驳车到长隆地铁广场。` },
+      { time: `17:30–21:00`, title: `晚餐大鸽饭 + 19:30 平安夜国际大马戏`, desc: `吃完脆皮乳鸽，从汉溪长隆地铁站乘免费穿梭巴士观看 19:30 场震撼的长隆国际大马戏，度过难忘平安夜！` }
+    ],
+    specialBox: {
+      tone: `pink`,
+      title: `动物世界最顺不回头路线`,
+      items: [
+        `北门进 → 乘小火车（约30分钟）→ 侏罗纪森林 → 雨林仙踪 → 白虎山（每半小时跳水）`,
+        `熊猫乐园 → 考拉园 → 长颈鹿广场 → 亚洲象园 → 空中缆车环园线 → 南门出`
+      ]
+    },
+    mission: {
+      badgeName: `小小动物管理员`,
+      task: `集齐“小火车看斑马、白虎跳水、大熊猫三胞胎、亲手喂长颈鹿”四项体验，并用大马戏荧光棒欢呼！`,
+      stickerKey: `panda`
+    }
+  },
+  {
+    day: 6,
+    date: `12.25 (五)`,
+    cityId: `xx`,
+    cityLabel: `凤凰古城`,
+    title: `高铁穿越湘西 · 沱江跳岩与放河灯`,
+    temp: `4–11°C 湿冷微风`,
+    hotel: `桔子酒店（凤凰古城虹桥店）`,
+    hotelNote: `含早餐 · 参考价 171（PBB Visa）`,
+    ticketNote: `高铁 G6092（08:25–13:22）成人约410元 / 儿童约205元；古城免费，八景联票可选`,
+    alertTitle: `冬日古城添衣提示`,
+    alertBody: `下高铁进入湘西山区后气温骤降近10度！出站前给孩子换上羽绒服或冲锋衣。高铁午餐建议自带面包水果在车上吃。`,
+    timeline: [
+      { time: `07:00–13:22`, title: `广州南站 → 高铁 G6092 直达凤凰古城`, desc: `早起打车至广州南站，乘约5小时高铁穿越岭南山河抵达凤凰古城站，打车约30分钟（约40元）入古城。` },
+      { time: `14:00–17:30`, title: `入住虹桥临江酒店 · 漫步跳岩与石板街`, desc: `穿过凤凰城牌坊，带孩子一跳一蹦走过著名的「沱江跳岩」，看两岸错落有致的吊脚楼。` },
+      { time: `18:00–20:30`, title: `南华桥夜景全景 + 沱江放河灯许愿`, desc: `晚餐尝湘西血粑鸭、酸汤鱼（提醒店家微辣），傍晚登上南华桥俯瞰璀璨沱江全景，在江边买几盏河灯（约10元/盏）顺流许愿！` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `沱江河灯许愿星`,
+      task: `走完晃悠悠又好玩的沱江跳岩不湿鞋，晚上在江边放一盏许愿河灯看它漂向远方！`,
+      stickerKey: `lantern`
+    }
+  },
+  {
+    day: 7,
+    date: `12.26 (六)`,
+    cityId: `xx`,
+    cityLabel: `芙蓉镇`,
+    title: `凤凰晨雾 → 挂在瀑布上的芙蓉镇（含全天非遗大秀）`,
+    temp: `3–10°C 瀑布旁水雾湿冷`,
+    hotel: `花样年华·临江观景民宿（芙蓉镇）`,
+    hotelNote: `无早餐 · 参考价 139（PBB Visa）`,
+    ticketNote: `凤凰→芙蓉镇车程/高铁约25分钟；芙蓉镇门票成人约103元 / 儿童约52元`,
+    alertTitle: `瀑布防滑与防湿提醒`,
+    alertBody: `芙蓉镇石板路靠近60米大瀑布时水雾很大、路面湿滑！请牵好孩子的手，穿防滑鞋，夜间看《花开芙蓉》户外演出记得戴帽子保暖。`,
+    timeline: [
+      { time: `07:30–10:30`, title: `清晨沱江晨雾 → 前往芙蓉镇`, desc: `早起拍无人的凤凰石板街晨雾，退房后乘高铁或顺风车约25分钟直达“挂在瀑布上的千年古镇”芙蓉镇，入住花样年华临江观景民宿。` },
+      { time: `11:30–17:00`, title: `穿行大瀑布 · 吃刘晓庆米豆腐 · 追白天民俗演艺`, desc: `从高60米、宽40米的大瀑布水帘背后穿行！打卡113号店刘晓庆米豆腐，并依次打卡摆手堂、铜柱园、土王桥与瀑布湾民俗实景节目。` },
+      { time: `19:30–21:00`, title: `夜间高潮：《花开芙蓉·毕兹卡的狂欢》& 万人篝火`, desc: `在翼南广场/瀑布湾欣赏大型非遗实景演出，随后伴着璀璨瀑布夜景灯光秀，手拉手加入万人篝火摆手狂欢！` }
+    ],
+    specialBox: {
+      tone: `warn`,
+      title: `芙蓉镇官方民俗演出与夜秀时间表攻略`,
+      items: [
+        `白天 · 摆手堂：《百子闹寿》/ 土家族摆手舞互动体验，小朋友可以跟着节拍一起跳。`,
+        `白天 · 铜柱园：原始狩猎舞蹈《毛古斯舞》，现场感受千年溪州铜柱历史故事。`,
+        `白天 · 土王桥：土家族传统《哭嫁》民俗情景演绎，领略独特婚俗文化。`,
+        `白天 · 瀑布湾：《酉水号子》高亢船歌互动，听船工喊出大江豪情。`,
+        `夜间 · 19:30–20:30 翼南广场 / 瀑布湾：必看大型非遗实景演艺《花开芙蓉·毕兹卡的狂欢》（含王者之师、千古土王传奇、梯玛祈福三大篇章），接续瀑布灯光秀与万人篝火摆手狂欢！`
+      ]
+    },
+    mission: {
+      badgeName: `瀑布水帘小勇士`,
+      task: `穿过轰隆作响的大瀑布水帘洞，吃完一碗米豆腐，并在晚上学会一段土家族摆手舞！`,
+      stickerKey: `waterfall`
+    }
+  },
+  {
+    day: 8,
+    date: `12.27 (日)`,
+    cityId: `zjj`,
+    cityLabel: `张家界市区`,
+    title: `天门山“天空之路”C线 + 七十二奇楼夜景`,
+    temp: `0–7°C 山顶极寒有风`,
+    hotel: `天门山福朋喜来登酒店（张家界市区）`,
+    hotelNote: `含早餐 · 参考价 220（Amex 8021）`,
+    ticketNote: `芙蓉镇→张家界西高铁 09:39–10:02（30分钟）；天门山全天C线成人278元 / 儿童147元`,
+    alertTitle: `天门山天气与C线检修方案`,
+    alertBody: `务必先查看当天天气再购票（如遇大雾雨雪可与28日大峡谷对调）。因高山索道施工检修，目前官方仅开放双程快线索道 C 线！山顶风大，羽绒服+帽子手套全副武装。`,
+    timeline: [
+      { time: `09:39–10:30`, title: `芙蓉镇 → 张家界西站 → 入住福朋喜来登`, desc: `乘30分钟高铁或顺风车抵达张家界西，放好行李确认天气晴朗后前往天门山。` },
+      { time: `11:00–16:00`, title: `天门山官方双程快线 C 线“天空之路”`, desc: `山门乘快线索道至天门洞广场 → 乘穿山扶梯上段登顶 → 挑战西线玻璃栈道（租鞋套5元）与鬼谷栈道 → 天门山寺 → 原路乘扶梯与快线索道下山。` },
+      { time: `18:00–21:30`, title: `湘西三下锅晚餐 + 奇幻大庸城 & 七十二奇楼夜景`, desc: `晚餐打卡山乡人家总店、老七三下锅或五道水铁板烧；晚上夜游奇幻大庸城，打卡109米高的七十二奇楼震撼吊脚楼灯光秀！` }
+    ],
+    specialBox: {
+      tone: `default`,
+      title: `天门山官方 C 线上下山闭环路线（施工检修期间唯一开放）`,
+      items: [
+        `上山：山门乘快线索道直达天门洞广场 → 乘坐穿山自动扶梯上段直达山顶。`,
+        `山顶游览：西线透明玻璃栈道 → 鬼谷栈道悬崖风光 → 天门山寺。`,
+        `下山：原路乘穿山扶梯下行至天门洞广场 → 乘快线索道舒适返回山门。`
+      ]
+    },
+    mission: {
+      badgeName: `云端玻璃栈道侠`,
+      task: `穿上防滑鞋套勇敢走过悬崖西线玻璃栈道，夜晚在七十二奇楼前摆出“顶天立地”拍照姿势！`,
+      stickerKey: `cablecar`
+    }
+  },
+  {
+    day: 9,
+    date: `12.28 (一)`,
+    cityId: `zjj`,
+    cityLabel: `武陵源`,
+    title: `张家界大峡谷 · 云天渡玻璃桥 & 神泉湖游船`,
+    temp: `2–8°C 峡谷湿润凉爽`,
+    hotel: `美橙度假民宿（武陵源）`,
+    hotelNote: `含早餐 · 连续3晚 · 参考总价 582（PBB Visa）`,
+    ticketNote: `大峡谷+玻璃桥成人128元 / 儿童64元（2大1小约320元）；桥上禁带三脚架`,
+    alertTitle: `玻璃桥安全与行李转移`,
+    alertBody: `退房后可将大件行李直接带去武陵源民宿或寄存；过云天渡玻璃桥时牵着孩子慢慢走，相机手机拿稳，严禁使用三脚架和自拍杆。`,
+    timeline: [
+      { time: `08:30–10:00`, title: `市区退房 → 乘车前往张家界大峡谷`, desc: `车程约40分钟（约80元）抵达大峡谷景区，准备挑战世界级高空玻璃桥。` },
+      { time: `10:00–13:00`, title: `云天渡玻璃桥 → 趣味滑道/峡谷栈道 → 神泉湖游船`, desc: `横跨全长430米、高300米的透明玻璃桥俯瞰谷底；沿平缓溪流瀑布栈道徒步（或体验趣味滑道）下山，最后乘免费神泉湖游船优雅出谷！` },
+      { time: `14:30–20:00`, title: `入住武陵源美橙度假民宿 · 逛溪布街`, desc: `入住美橙民宿休息，晚餐品尝索溪山寨、毛氏小馆或湘建土菜馆，大人晚间还可探店武陵源氛围清吧。` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `玻璃桥超级飞侠`,
+      task: `在300米高空的云天渡玻璃桥中心低头看谷底，再坐着神泉湖游船出峡谷！`,
+      stickerKey: `bridge`
+    }
+  },
+  {
+    day: 10,
+    date: `12.29 (二)`,
+    cityId: `zjj`,
+    cityLabel: `武陵源`,
+    title: `森林公园·山上：百龙天梯 · 阿凡达悬浮山 · 天子山`,
+    temp: `0–6°C 山顶低温`,
+    hotel: `美橙度假民宿（武陵源）`,
+    hotelNote: `第2晚 · 步行即可到武陵源东门（标志门）`,
+    ticketNote: `12月淡季四日联票成人147元 / 儿童(1.2m+)73.5元；百龙天梯65/33元；天子山索道72/36元`,
+    alertTitle: `121cm 儿童票与干粮提示`,
+    alertBody: `官方微信公众号“张家界一机游”提前用护照下单，在标志门刷护照+人脸识别入园！8岁宝贝身高 121cm 需买优惠票，入园请配合工作人员测量身高。山上吃的不多，包里备点巧克力与干粮。`,
+    timeline: [
+      { time: `08:00–09:30`, title: `武陵源标志门入园 → 百龙天梯冲上云霄`, desc: `乘环保车直达百龙天梯，1分多钟垂直冲出山体、迎面撞见三千奇峰震撼出场！` },
+      { time: `09:30–12:30`, title: `袁家界：迷魂台 · 哈利路亚山 · 天下第一桥`, desc: `寻找电影《阿凡达》悬浮山原型“乾坤柱”，中午可在袁家界肯德基或景区简餐补给。` },
+      { time: `13:00–16:30`, title: `空中田园绝景 → 天子山贺龙公园 → 索道下山`, desc: `乘环保车在「三岔口站」下车打卡悬崖上的空中田园；随后前往天子山看西海峰林与御笔峰，乘天子山索道飞越峰林下山回武陵源。` }
+    ],
+    specialBox: {
+      tone: `default`,
+      title: `12月淡季省钱细账（2大1小 121cm）`,
+      items: [
+        `武陵源四日淡季大门票（含环保车+保险）：147×2 + 73.5 = 367.5元（比旺季省约200元！）`,
+        `百龙天梯单程（上山）：65×2 + 33 = 163元`,
+        `天子山索道单程（下山）：72×2 + 36 = 180元`,
+        `注：无需买往返票，分开买单程最划算！`
+      ]
+    },
+    mission: {
+      badgeName: `阿凡达悬浮探险家`,
+      task: `找出袁家界的“阿凡达悬浮山”，并记录百龙天梯冲出黑暗山体那一刻你的第一句感叹！`,
+      stickerKey: `avatar`
+    }
+  },
+  {
+    day: 11,
+    date: `12.30 (三)`,
+    cityId: `zjj`,
+    cityLabel: `武陵源`,
+    title: `森林公园·山下：金鞭溪精华 · 文明观猴`,
+    temp: `3–9°C 溪谷清凉`,
+    hotel: `美橙度假民宿（武陵源）`,
+    hotelNote: `第3晚 · 轻松平路徒步日`,
+    ticketNote: `大门票已在四日票内！十里画廊小火车可选（单程成人38元 / 儿童19元）`,
+    alertTitle: `金鞭溪防猴必读`,
+    alertBody: `野生猕猴会抢塑料袋和外露零食！请把所有吃的喝的收进双肩包拉好拉链，不喂食、不拿手机怼脸拍、不逗弄猴子。`,
+    timeline: [
+      { time: `09:00–12:00`, title: `标志门 → 水绕四门 → 金鞭溪精华段（往返约2小时）`, desc: `从昨天俯瞰山顶变为今天谷底仰望奇峰！漫步平缓的金鞭溪至“千里相会”，看清澈见底的溪水与活跃在林间的野生猕猴。` },
+      { time: `13:30–16:30`, title: `可选：十里画廊观光小火车 或 轻松休整`, desc: `如果小朋友体力充沛，可乘十里画廊森林小火车看采药老人等奇石（或选择杨家界索道）；下午回民宿收拾行李，准备明天高铁赴长沙跨年！` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `护猴小卫士`,
+      task: `在金鞭溪数一数一共看到了几只野生猕猴，并且做到零食零外露、100% 文明观猴！`,
+      stickerKey: `monkey`
+    }
+  },
+  {
+    day: 12,
+    date: `12.31 (四)`,
+    cityId: `cs`,
+    cityLabel: `长沙`,
+    title: `高铁抵长沙 · 五一广场文和友 & 跨年夜倒计时`,
+    temp: `4–11°C 越夜越热闹`,
+    hotel: `长沙五一广场 Westin 威斯汀酒店`,
+    hotelNote: `含早餐 · 参考价 385（Amex 8021）`,
+    ticketNote: `推荐高铁 G6431（10:00–11:52，或按当季车次）成人约156元 / 儿童约78元`,
+    alertTitle: `跨年夜极重要防走散警告`,
+    alertBody: `12月31日晚五一广场、黄兴步行街与 IFS 国金中心人潮极度汹涌！务必牵紧8岁孩子的手，给孩子口袋放父母电话卡片或戴电话手表。`,
+    timeline: [
+      { time: `09:30–13:00`, title: `张家界西站 → 高铁 G6431 抵达长沙`, desc: `退房乘高铁直达长沙南站，打车入住五一广场威斯汀酒店，下楼就是核心美食商圈！` },
+      { time: `15:00–18:30`, title: `超级文和友 · 太平老街 · 黄兴步行街`, desc: `错开晚高峰进超级文和友拍照打卡复古老长沙街景，尝笨罗卜浏阳菜馆（记得小红书提前扫码取号）、鲁哥饭店或天宝兄弟；手捧一杯茶颜悦色配黑色经典臭豆腐！` },
+      { time: `20:30–00:10`, title: `橘子洲·青莲站湘江夜景 → IFS 国金中心跨年`, desc: `乘地铁感受湘江两岸跨年灯光秀，晚间在 IFS 国金中心天台与街头和万千游客一起倒数，迎接 2027 年到来！` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `2027跨年烟花星`,
+      task: `喝到第一杯茶颜悦色，和 IFS 国金中心 KAWS 大雕塑合照，并一起大声倒数 3-2-1 迈入 2027！`,
+      stickerKey: `firework`
+    }
+  },
+  {
+    day: 13,
+    date: `1.1 (五)`,
+    cityId: `cs`,
+    cityLabel: `长沙`,
+    title: `元旦星城 · 橘子洲头 · 岳麓书院与博物院`,
+    temp: `5–12°C 新年第一天`,
+    hotel: `晚间退房寄存行李 · 22:30 前往黄花机场`,
+    hotelNote: `今日行李可寄存威斯汀前台，夜里取行李去机场`,
+    ticketNote: `橘子洲免费（务必提前3天小程序预约！小火车成人40元/儿童20元）；岳麓书院50/25元；省博需提前预约`,
+    alertTitle: `元旦预约提醒`,
+    alertBody: `橘子洲头与湖南省博物院在元旦假期极其抢手，请务必提前 3–7 天在官方小程序实名预约！`,
+    timeline: [
+      { time: `09:00–11:30`, title: `地铁2号线 → 橘子洲头观光小火车`, desc: `乘小火车吹着湘江风直达洲头，在 32 米高的青年毛泽东艺术雕塑前拍一张意义非凡的新年全家福！` },
+      { time: `12:30–16:30`, title: `岳麓书院 · 爱晚亭 · 零食王国`, desc: `到湖南大学城美食街吃糖油粑粑，随后走进千年学府岳麓书院与红柱绿瓦爱晚亭；带娃扫荡“零食王国”买满新年零食。` },
+      { time: `17:00–22:00`, title: `湖南省博物院 → 杜甫江阁夜景 → 晚餐`, desc: `探秘湖南省博物院千年文物（看行程时间灵活安排上下午场），傍晚在湘江边看杜甫江阁华灯初上，享用方寸 LIFE 或炊烟时代小炒黄牛肉。` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `千年书院小博士`,
+      task: `在橘子洲头雕塑前拍下新年全家福，并在岳麓书院寻找“惟楚有材”牌匾！`,
+      stickerKey: `train`
+    }
+  },
+  {
+    day: 14,
+    date: `1.2 (六)`,
+    cityId: `cs`,
+    cityLabel: `长沙 → 吉隆坡`,
+    title: `黄花机场贵宾厅候机 · 02:05 凌晨平安返程`,
+    temp: `长沙 5°C → 吉隆坡 32°C`,
+    hotel: `机上安睡 · 飞回温暖的家`,
+    hotelNote: `22:30 打车前往黄花机场（约30–60分钟）`,
+    ticketNote: `凭龙腾/国际贵宾厅权益免费休息候机；航班 02:05am 起飞返吉隆坡`,
+    alertTitle: `深夜返程换装贴士`,
+    alertBody: `回程航班在凌晨 02:05，建议把轻便夏装放在随身登机包最上层，在贵宾厅或落地吉隆坡前换好衣服；所有充电宝必须随身携带、不可托运。`,
+    timeline: [
+      { time: `22:30–23:30`, title: `回酒店取行李 → 打车前往长沙黄花国际机场`, desc: `告别星城长沙，约30–60分钟抵达机场办理值机托运，机场免税店可做最后采购。` },
+      { time: `23:30–01:30`, title: `龙腾 / 国际贵宾厅舒适候机`, desc: `刷龙腾或信用卡国际贵宾厅权益进入休息室！喝热饮吃宵夜、让8岁宝贝在沙发小憩，给全家人电子设备充满电。` },
+      { time: `02:05am`, title: `深夜航班起飞 → 圆满返回吉隆坡`, desc: `带着满手机的照片与集齐的 14 枚亲子探险勋章飞回吉隆坡，2026–2027 跨年中国大冒险完美收官！` }
+    ],
+    specialBox: null,
+    mission: {
+      badgeName: `跨年大满贯机长`,
+      task: `在贵宾厅翻看这 14 天的照片，每人分享“这次中国旅行最难忘的 1 个瞬间”！`,
+      stickerKey: `plane`
+    }
+  }
+];
+
+/* =========================================================
+   DATA: FOOD ATLAS (Strictly from China 2026 / Food Sheet)
+   ========================================================= */
+const FOOD_DATA = [
+  { id: `f1`, city: `gz`, name: `点都德 / 陶陶居`, area: `广州 · 花城广场 / 第十甫路`, dish: `金莎红米肠、艇仔粥、虾饺皇`, kidTag: `不辣 · 孩子最爱`, note: `早茶与晚餐皆宜，红米肠外酥里嫩几乎零踩雷。` },
+  { id: `f2`, city: `gz`, name: `大鸽饭`, area: `广州 · 北京路 / 汉溪长隆店`, dish: `盐焗/红烧乳鸽、鸽子焖饭`, kidTag: `咸香不辣`, note: `12.24 玩完长隆可在大众点评17:00提前取号，免去排队！` },
+  { id: `f3`, city: `gz`, name: `清平饭店 / 广州酒家`, area: `广州 · 陈家祠 / 文昌路`, dish: `清平白切鸡、广式早茶点心`, kidTag: `鲜甜清淡`, note: `百年老字号广府味，白切鸡配姜葱汁非常下饭。` },
+  { id: `f4`, city: `gz`, name: `永庆坊经典小吃集`, area: `广州 · 西关永庆坊`, dish: `陈添记鱼皮、南信双皮奶、宝华面店、鸡蛋仔`, kidTag: `甜香适口`, note: `边逛月亮桥边打卡莲香楼、虾籽记云吞面与粤辉湛江鸡。` },
+  { id: `f5`, city: `gz`, name: `民记煲仔饭 & 海韵烧鹅`, area: `广州 · 江南西 / 北京路`, dish: `腊味煲仔饭锅巴、脆皮烧鹅`, kidTag: `酱香不辣`, note: `江南西店 10:30–15:00 营业，万国奥特莱斯逛完正好去吃。` },
+  { id: `f6`, city: `gz`, name: `西华路 & 东山口宝藏小店`, area: `广州 · 西华路 / 东山口`, dish: `文记河粉、食盈碗仔翅、哥林多三文治、东山葱油饼`, kidTag: `老广街头味`, note: `还有简·东山小厨家常菜、恩宁刘福记竹升面、混果汁外卖！` },
+  { id: `f7`, city: `xx`, name: `凤凰湘西味（血粑鸭/酸汤鱼）`, area: `凤凰古城 · 沱江边`, dish: `湘西血粑鸭、苗家酸汤鱼`, kidTag: `可点微辣/免辣`, note: `点菜时务必提醒老板给小朋友做微辣或不辣汤底。` },
+  { id: `f8`, city: `xx`, name: `刘晓庆米豆腐（113号店）`, area: `芙蓉镇 · 石板老街`, dish: `正宗湘西米豆腐、腊肉炒蕨菜`, kidTag: `可做不辣版`, note: `1986年电影《芙蓉镇》取景地老店，嫩滑米豆腐一口入魂。` },
+  { id: `f9`, city: `zjj`, name: `老七三下锅 / 富正毅 / 索溪山寨`, area: `张家界市区 & 武陵源`, dish: `张家界三下锅、岩耳炖土鸡`, kidTag: `可点清汤+微辣双拼`, note: `冬季寒风里吃热腾腾的岩耳土鸡汤，孩子暖身又营养！` },
+  { id: `f10`, city: `zjj`, name: `五道水铁板烧 & 鲵童·湘西`, area: `张家界北正街 / 大庸古城`, dish: `湘西铁板烧、本地土菜`, kidTag: `微辣可选`, note: `晚上打卡七十二奇楼或大庸古城时超顺路的人气馆子。` },
+  { id: `f11`, city: `cs`, name: `笨罗卜浏阳菜馆`, area: `长沙 · 黄兴铜像育英街店`, dish: `醋蒸鸡、碎红椒炒肉、金钱蛋`, kidTag: `可备注少辣`, note: `超级火爆！记得提前用小红书扫码在线取号。` },
+  { id: `f12`, city: `cs`, name: `鲁哥饭店 & 北门饭店`, area: `长沙 · 太平街 / 湘春路`, dish: `咸蛋黄茄子、酸萝卜牛百叶`, kidTag: `咸蛋黄茄子不辣必点`, note: `鲁哥营业 11:00–14:00、16:30–20:30，地道老长沙口碑菜。` },
+  { id: `f13`, city: `cs`, name: `超级文和友 & 天宝兄弟`, area: `长沙 · 海信广场 / 坡子街`, dish: `老长沙口味虾、猪油拌饭`, kidTag: `猪油拌饭超香`, note: `文和友既是怀旧博物馆也是美食城，建议下午错峰进入拍照。` },
+  { id: `f14`, city: `cs`, name: `茶颜悦色 & 古德墨柠`, area: `长沙街头百米一店`, dish: `幽兰拿铁、声声乌龙、柠檬茶`, kidTag: `无咖啡因茶饮可选`, note: `小朋友可点低糖/去茶底果茶或奶油顶小甜饮，冬天热饮暖手。` },
+  { id: `f15`, city: `cs`, name: `黑色经典臭豆腐 & 糖油粑粑`, area: `长沙 · 黄兴路 / 太平街 / 大学城`, dish: `现炸黑臭豆腐、金记糖油坨坨`, kidTag: `甜糯/免辣可选`, note: `外酥里嫩蘸不辣蒜蓉汁，配糯叽叽的糖油粑粑，孩子超爱！` },
+  { id: `f16`, city: `cs`, name: `炊烟时代 & 甘长顺`, area: `长沙 · 五一商圈 / 太平街`, dish: `小炒黄牛肉、老长沙手工粉`, kidTag: `米粉清汤温和`, note: `元旦游览橘子洲、岳麓书院后补充体力的绝佳搭配。` }
+];
+
+/* =========================================================
+   DATA: HOTELS LEDGER (From Copy of China 2026 - Summary)
+   ========================================================= */
+const HOTELS_DATA = [
+  { days: [1, 2, 3], dates: `12.20–12.22 (3晚)`, city: `广州市区`, name: `亚朵酒店-五羊邨地铁站`, breakfast: `含早餐`, price: `747 (PBB Visa)` },
+  { days: [4, 5], dates: `12.23–12.24 (2晚)`, city: `广州番禺`, name: `丽怡酒店(万博长隆度假区店)`, breakfast: `无早餐`, price: `286 (PBB Visa)` },
+  { days: [6], dates: `12.25 (1晚)`, city: `凤凰古城`, name: `桔子酒店(古城虹桥店)`, breakfast: `含早餐`, price: `171 (PBB Visa)` },
+  { days: [7], dates: `12.26 (1晚)`, city: `芙蓉镇`, name: `花样年华·临江观景民宿`, breakfast: `无早餐`, price: `139 (PBB Visa)` },
+  { days: [8], dates: `12.27 (1晚)`, city: `张家界市区`, name: `天门山福朋喜来登酒店`, breakfast: `含早餐`, price: `220 (Amex 8021)` },
+  { days: [9, 10, 11], dates: `12.28–12.30 (3晚)`, city: `武陵源`, name: `美橙度假民宿`, breakfast: `含早餐`, price: `582 (PBB Visa)` },
+  { days: [12, 13], dates: `12.31–1.1 (2晚)`, city: `长沙五一广场`, name: `Westin 威斯汀酒店`, breakfast: `含早餐`, price: `385 (Amex 8021)` }
+];
+
+/* =========================================================
+   DATA: PACKING CHECKLIST
+   ========================================================= */
+const DEFAULT_PACKING_ITEMS = [
+  { id: `p1`, cat: `docs`, text: `全家护照原件（核对有效期 & 入园核验121cm儿童票）` },
+  { id: `p2`, cat: `docs`, text: `PBB Visa 与 Amex 8021 信用卡 + 少量人民币现金` },
+  { id: `p3`, cat: `docs`, text: `龙腾 / 国际贵宾厅卡与二维码（1.2 长沙机场候机用）` },
+  { id: `p4`, cat: `docs`, text: `支付宝 / 微信绑定海外卡开通乘车码（广州/长沙地铁）` },
+  { id: `p5`, cat: `docs`, text: `提前预约截图：天门山C线、橘子洲、湖南省博物院` },
+  { id: `p6`, cat: `clothes`, text: `防风羽绒服每人1件（张家界山顶 0°C & 芙蓉镇夜秀必备）` },
+  { id: `p7`, cat: `clothes`, text: `加绒内胆/保暖内衣（洋葱穿衣法应对粤湘 15°C 温差）` },
+  { id: `p8`, cat: `clothes`, text: `防滑抓地运动鞋（芙蓉镇瀑布湿石板 & 森林公园徒步）` },
+  { id: `p9`, cat: `clothes`, text: `轻便卫衣与薄外套（广州 12–20°C 及返程吉隆坡换装）` },
+  { id: `p10`, cat: `clothes`, text: `毛线帽、围巾、儿童触屏手套与暖宝宝贴` },
+  { id: `p11`, cat: `kid`, text: `8岁宝贝防走失联络卡 / 电话手表（跨年夜人多必备）` },
+  { id: `p12`, cat: `kid`, text: `儿童轻便双肩包 + 独立水壶（入长隆与金鞭溪不提塑料袋）` },
+  { id: `p13`, cat: `kid`, text: `小包干粮与能量棒（袁家界山上餐食少时应急）` },
+  { id: `p14`, cat: `kid`, text: `手帐小印章/画笔（随时记录旅途灵感）` },
+  { id: `p15`, cat: `kid`, text: `一次性雨衣（芙蓉镇穿行大瀑布水帘防湿身）` },
+  { id: `p16`, cat: `gear`, text: `合规3C认证充电宝（严禁托运，必须随身带）` },
+  { id: `p17`, cat: `gear`, text: `万能转换插头 + 多口快充头` },
+  { id: `p18`, cat: `gear`, text: `常备药：儿童退烧药、肠胃药、晕车贴、创可贴` },
+  { id: `p19`, cat: `gear`, text: `高保湿润唇膏与儿童面霜（湘西冬日干燥吹风）` },
+  { id: `p20`, cat: `gear`, text: `便携折叠水杯与消毒湿巾` }
+];
+
+/* =========================================================
+   APP STATE (Persisted via window.notebookAppApi)
+   ========================================================= */
+let appState = {
+  activeDay: 1,
+  activeCity: `all`,
+  activeFoodFilter: `all`,
+  activePackCat: `all`,
+  completedBadges: [],
+  dayNotes: {},
+  eatenFoods: [],
+  packedItems: [],
+  customPackingItems: []
+};
+
+/* =========================================================
+   VECTOR STICKER SVG GENERATOR
+   ========================================================= */
+function getStickerSvg(key, size) {
+  const s = size || 48;
+  const icons = {
+    tower: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--primary-soft)"/>
+      <path d="M26 52 Q31 34 28 16 L36 16 Q33 34 38 52 Z" fill="var(--primary)"/>
+      <line x1="32" y1="8" x2="32" y2="16" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="18" r="4" fill="var(--tertiary)"/>
+    </svg>`,
+    stamp: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)"/>
+      <rect x="18" y="28" width="28" height="18" rx="4" fill="var(--secondary)"/>
+      <rect x="26" y="14" width="12" height="14" rx="5" fill="var(--primary)"/>
+      <line x1="16" y1="50" x2="48" y2="50" stroke="var(--tangerine)" stroke-width="4" stroke-linecap="round"/>
+    </svg>`,
+    temple: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tangerine-soft)"/>
+      <path d="M12 28 L32 14 L52 28 Z" fill="var(--tangerine)"/>
+      <rect x="20" y="28" width="24" height="18" rx="3" fill="var(--primary)"/>
+      <rect x="28" y="34" width="8" height="12" rx="2" fill="var(--surface-container-low)"/>
+    </svg>`,
+    xmas: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--positive-soft)"/>
+      <path d="M32 12 L48 34 L16 34 Z" fill="var(--positive)"/>
+      <path d="M32 22 L50 44 L14 44 Z" fill="var(--positive)"/>
+      <rect x="29" y="44" width="6" height="8" rx="2" fill="var(--tangerine)"/>
+      <circle cx="32" cy="12" r="4" fill="var(--primary)"/>
+    </svg>`,
+    panda: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--primary-soft)"/>
+      <circle cx="20" cy="20" r="7" fill="var(--on-surface)"/>
+      <circle cx="44" cy="20" r="7" fill="var(--on-surface)"/>
+      <circle cx="32" cy="34" r="16" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <ellipse cx="26" cy="32" rx="4" ry="5" fill="var(--on-surface)"/>
+      <ellipse cx="38" cy="32" rx="4" ry="5" fill="var(--on-surface)"/>
+      <circle cx="32" cy="39" r="3" fill="var(--primary)"/>
+    </svg>`,
+    lantern: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tangerine-soft)"/>
+      <line x1="32" y1="10" x2="32" y2="18" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <rect x="20" y="18" width="24" height="26" rx="11" fill="var(--primary)"/>
+      <line x1="20" y1="31" x2="44" y2="31" stroke="var(--tangerine)" stroke-width="3"/>
+      <line x1="32" y1="44" x2="32" y2="54" stroke="var(--tangerine)" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+    waterfall: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tertiary-soft)"/>
+      <rect x="16" y="16" width="32" height="10" rx="4" fill="var(--secondary)"/>
+      <path d="M22 26 L22 48 M32 26 L32 50 M42 26 L42 48" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="32" cy="50" rx="18" ry="4" fill="var(--primary-container)"/>
+    </svg>`,
+    cablecar: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)"/>
+      <line x1="10" y1="18" x2="54" y2="12" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="32" y1="15" x2="32" y2="24" stroke="var(--on-surface)" stroke-width="2.5"/>
+      <rect x="18" y="24" width="28" height="22" rx="7" fill="var(--primary)"/>
+      <rect x="23" y="29" width="8" height="8" rx="2" fill="var(--surface-container-low)"/>
+      <rect x="33" y="29" width="8" height="8" rx="2" fill="var(--surface-container-low)"/>
+    </svg>`,
+    bridge: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tertiary-soft)"/>
+      <path d="M12 36 Q32 20 52 36" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="12" y1="42" x2="52" y2="42" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="24" r="4" fill="var(--primary)"/>
+    </svg>`,
+    avatar: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)"/>
+      <path d="M16 50 L24 20 L31 50 Z" fill="var(--secondary)"/>
+      <path d="M29 50 L38 14 L48 50 Z" fill="var(--primary)"/>
+      <circle cx="20" cy="18" r="5" fill="var(--tertiary)" opacity="0.65"/>
+    </svg>`,
+    monkey: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tangerine-soft)"/>
+      <circle cx="17" cy="31" r="6" fill="var(--tangerine)"/>
+      <circle cx="47" cy="31" r="6" fill="var(--tangerine)"/>
+      <circle cx="32" cy="33" r="14" fill="var(--tangerine)"/>
+      <ellipse cx="32" cy="37" rx="9" ry="7" fill="var(--surface-container-low)"/>
+      <circle cx="27" cy="29" r="2.5" fill="var(--on-surface)"/>
+      <circle cx="37" cy="29" r="2.5" fill="var(--on-surface)"/>
+    </svg>`,
+    firework: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--primary-soft)"/>
+      <path d="M32 14 L32 50 M14 32 L50 32 M19 19 L45 45 M45 19 L19 45" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="6" fill="var(--tangerine)"/>
+      <circle cx="48" cy="18" r="3" fill="var(--tertiary)"/>
+    </svg>`,
+    train: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--tertiary-soft)"/>
+      <rect x="16" y="24" width="32" height="18" rx="6" fill="var(--primary)"/>
+      <rect x="21" y="28" width="9" height="7" rx="2" fill="var(--surface-container-low)"/>
+      <rect x="34" y="28" width="9" height="7" rx="2" fill="var(--surface-container-low)"/>
+      <circle cx="23" cy="46" r="4" fill="var(--on-surface)"/>
+      <circle cx="41" cy="46" r="4" fill="var(--on-surface)"/>
+    </svg>`,
+    plane: `<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="var(--secondary-soft)"/>
+      <path d="M14 36 L48 20 L38 38 L44 48 L33 41 L24 48 L27 37 Z" fill="var(--secondary)"/>
+      <circle cx="46" cy="46" r="4" fill="var(--primary)"/>
+    </svg>`
+  };
+  return icons[key] || icons.tower;
+}
+
+/* =========================================================
+   STATE PERSISTENCE HELPERS
+   ========================================================= */
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Non-fatal in preview environments
+  }
+}
+
+function getAllPackingItems() {
+  const custom = Array.isArray(appState.customPackingItems) ? appState.customPackingItems : [];
+  return DEFAULT_PACKING_ITEMS.concat(custom);
+}
+
+/* =========================================================
+   RENDERING FUNCTIONS
+   ========================================================= */
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+function renderAll() {
+  renderKpis();
+  renderCityFilterButtons();
+  renderDayStrip();
+  renderDayDetail();
+  renderPassport();
+  renderHotelLedger();
+  renderBadgeWall();
+  renderFoodFilterButtons();
+  renderFoodGrid();
+  renderPackFilterButtons();
+  renderPackingList();
+  refreshIcons();
+}
+
+function renderKpis() {
+  const badgeCount = appState.completedBadges.length;
+  const foodCount = appState.eatenFoods.length;
+  const allPack = getAllPackingItems();
+  const packCount = appState.packedItems.filter(function(id) {
+    return allPack.some(function(item) { return item.id === id; });
+  }).length;
+
+  const bText = document.getElementById('kpi-badges-text');
+  const bBar = document.getElementById('kpi-badges-bar');
+  if (bText) bText.textContent = badgeCount + ' / ' + DAYS_DATA.length;
+  if (bBar) bBar.style.width = Math.round((badgeCount / DAYS_DATA.length) * 100) + '%';
+
+  const fText = document.getElementById('kpi-food-text');
+  const fBar = document.getElementById('kpi-food-bar');
+  if (fText) fText.textContent = foodCount + ' / ' + FOOD_DATA.length;
+  if (fBar) fBar.style.width = Math.round((foodCount / FOOD_DATA.length) * 100) + '%';
+
+  const pText = document.getElementById('kpi-pack-text');
+  const pBar = document.getElementById('kpi-pack-bar');
+  const totalPack = allPack.length || 1;
+  if (pText) pText.textContent = packCount + ' / ' + allPack.length;
+  if (pBar) pBar.style.width = Math.round((packCount / totalPack) * 100) + '%';
+
+  const pBadge = document.getElementById('pack-badge-summary');
+  if (pBadge) pBadge.textContent = packCount + ' / ' + allPack.length + ' 已装袋';
+}
+
+function renderCityFilterButtons() {
+  const cities = ['all', 'gz', 'xx', 'zjj', 'cs'];
+  cities.forEach(function(c) {
+    const btn = document.getElementById('city-btn-' + c);
+    if (btn) {
+      if (appState.activeCity === c) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+}
+
+function renderDayStrip() {
+  const strip = document.getElementById('day-strip');
+  if (!strip) return;
+  const filtered = DAYS_DATA.filter(function(d) {
+    return appState.activeCity === 'all' || d.cityId === appState.activeCity;
+  });
+
+  strip.innerHTML = filtered.map(function(d) {
+    const isActive = d.day === appState.activeDay;
+    const isDone = appState.completedBadges.indexOf(d.day) !== -1;
+    return `<button type="button" class="day-pill ${isActive ? 'active' : ''}" onclick="selectDay(${d.day})">
+      <div class="day-pill-top">
+        <span>DAY ${d.day}</span>
+        <span class="stamp-dot ${isDone ? 'done' : ''}" title="${isDone ? '已集章' : '未打卡'}"></span>
+      </div>
+      <div class="day-pill-sub">${d.date} · ${d.cityLabel}</div>
+    </button>`;
+  }).join('');
+}
+
+function renderDayDetail() {
+  const card = document.getElementById('day-detail-card');
+  const alertBox = document.getElementById('day-alert-sidebar');
+  if (!card) return;
+
+  const d = DAYS_DATA.find(function(item) { return item.day === appState.activeDay; }) || DAYS_DATA[0];
+  const isDone = appState.completedBadges.indexOf(d.day) !== -1;
+  const noteVal = appState.dayNotes[d.day] || '';
+
+  const timelineHtml = d.timeline.map(function(t) {
+    return `<div class="timeline-item">
+      <div><span class="time-tag">${t.time}</span></div>
+      <div class="timeline-body">
+        <h4>${t.title}</h4>
+        <p>${t.desc}</p>
+      </div>
+    </div>`;
+  }).join('');
+
+  let specialHtml = '';
+  if (d.specialBox) {
+    const toneCls = d.specialBox.tone === 'warn' ? 'warn' : (d.specialBox.tone === 'pink' ? 'pink' : '');
+    const listHtml = d.specialBox.items.map(function(li) { return `<li>${li}</li>`; }).join('');
+    specialHtml = `<div class="special-panel ${toneCls}">
+      <h4 class="special-panel-title">
+        <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+        ${d.specialBox.title}
+      </h4>
+      <ul class="special-list">${listHtml}</ul>
+    </div>`;
+  }
+
+  const prevDisabled = d.day <= 1 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : '';
+  const nextDisabled = d.day >= DAYS_DATA.length ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : '';
+
+  card.innerHTML = `
+    <div class="day-detail-header">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);align-items:center;margin-bottom:var(--space-xs);">
+          <span class="badge">DAY ${d.day} · ${d.date}</span>
+          <span class="badge badge-grape">${d.cityLabel}</span>
+          <span class="badge badge-sky">${d.temp}</span>
+        </div>
+        <h3 class="card-title" style="font-size:var(--headline-size);">${d.title}</h3>
+        <div class="day-meta-pills">
+          <span class="badge badge-positive">
+            <i data-lucide="bed-double" width="14" height="14" aria-hidden="true"></i> ${d.hotel}
+          </span>
+        </div>
+        <p style="margin:6px 0 0 0;font-size:0.88rem;color:var(--on-surface-variant);">
+          <strong>住宿备注：</strong>${d.hotelNote} ｜ <strong>票务交通：</strong>${d.ticketNote}
+        </p>
+      </div>
+      <div style="display:flex;gap:var(--space-xs);">
+        <button type="button" class="btn btn-soft btn-sm" ${prevDisabled} onclick="selectDay(${Math.max(1, d.day - 1)})">上一天</button>
+        <button type="button" class="btn btn-soft btn-sm" ${nextDisabled} onclick="selectDay(${Math.min(DAYS_DATA.length, d.day + 1)})">下一天</button>
+      </div>
+    </div>
+
+    <div class="timeline-list">${timelineHtml}</div>
+    ${specialHtml}
+
+    <div class="mission-box ${isDone ? 'completed' : ''}" id="active-mission-box">
+      <div class="mission-sticker-slot ${isDone ? 'pop-animate' : ''}">
+        ${getStickerSvg(d.mission.stickerKey, 58)}
+      </div>
+      <div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+          <div>
+            <span class="label-kicker">今日亲子打卡任务 · SCAVENGER HUNT</span>
+            <h4 style="margin:2px 0 4px 0;font-size:var(--subhead-size);font-weight:800;">${d.mission.badgeName}</h4>
+          </div>
+          <button type="button" class="btn ${isDone ? 'btn-positive' : 'btn-primary'} btn-sm" onclick="toggleDayBadge(${d.day})">
+            <i data-lucide="${isDone ? 'check-circle-2' : 'stamp'}" width="16" height="16" aria-hidden="true"></i>
+            ${isDone ? '已盖章集齐！' : '点击盖章打卡'}
+          </button>
+        </div>
+        <p style="margin:0;color:var(--on-surface);font-size:0.95rem;">${d.mission.task}</p>
+        <div class="mission-note-row">
+          <label for="day-note-input" class="input-label">8岁小探险家今日手帐一句话（自动保存）</label>
+          <input type="text" id="day-note-input" class="pill-input" value="${escapeHtml(noteVal)}" placeholder="写下今天最开心的一件事或打分，比如：喂长颈鹿太好玩啦！" oninput="updateDayNote(${d.day}, this.value)">
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (alertBox) {
+    alertBox.innerHTML = `
+      <span class="label-kicker">今日行前提示 · DAY ${d.day}</span>
+      <h3 class="card-title" style="margin-top:2px;display:flex;align-items:center;gap:var(--space-xs);">
+        <i data-lucide="sun-snow" width="18" height="18" aria-hidden="true"></i> ${d.alertTitle}
+      </h3>
+      <p style="margin:var(--space-sm) 0 0 0;font-size:0.94rem;color:var(--on-surface-variant);">${d.alertBody}</p>
+    `;
+  }
+}
+
+function renderPassport() {
+  const count = appState.completedBadges.length;
+  const pct = Math.round((count / DAYS_DATA.length) * 100);
+  const rankEl = document.getElementById('passport-rank-title');
+  const countBadge = document.getElementById('passport-count-badge');
+  const bar = document.getElementById('passport-bar');
+  const hint = document.getElementById('passport-next-hint');
+  const ranksRow = document.getElementById('passport-ranks');
+
+  let rankName = `见习小旅人`;
+  let hintText = `完成第 1 个任务卡即可点亮“见习小旅人”启程贴纸！`;
+  if (count >= 1 && count <= 4) {
+    rankName = `羊城寻味小侦探`;
+    hintText = `集齐 5 枚勋章即可升级为“湘西民俗小能手”！`;
+  } else if (count >= 5 && count <= 9) {
+    rankName = `湘西民俗小能手`;
+    hintText = `集齐 10 枚勋章就能解锁“张家界奇峰勇士”称号！`;
+  } else if (count >= 10 && count <= 13) {
+    rankName = `张家界奇峰勇士`;
+    hintText = `只差临门一脚，集齐 14 枚解锁终极“跨年大满贯英雄”！`;
+  } else if (count === 14) {
+    rankName = `跨年大满贯小英雄！`;
+    hintText = `太棒啦！14 天全部亲子任务卡已圆满集齐，快导出手帐留念吧！`;
+  }
+
+  if (rankEl) rankEl.textContent = rankName;
+  if (countBadge) countBadge.textContent = count + ' / 14 勋章';
+  if (bar) bar.style.width = pct + '%';
+  if (hint) hint.textContent = hintText;
+
+  if (ranksRow) {
+    const tiers = [
+      { min: 1, label: `启程 Lv.1` },
+      { min: 5, label: `湘西 Lv.2` },
+      { min: 10, label: `奇峰 Lv.3` },
+      { min: 14, label: `大满贯 MAX` }
+    ];
+    ranksRow.innerHTML = tiers.map(function(t) {
+      const unlocked = count >= t.min;
+      return `<span class="badge ${unlocked ? 'badge-positive' : ''}" style="${unlocked ? '' : 'background:var(--surface-container);color:var(--on-surface-variant);'}">${t.label}</span>`;
+    }).join('');
+  }
+}
+
+function renderHotelLedger() {
+  const el = document.getElementById('hotel-ledger');
+  if (!el) return;
+  el.innerHTML = HOTELS_DATA.map(function(h) {
+    const isCurrent = h.days.indexOf(appState.activeDay) !== -1;
+    return `<div class="hotel-row ${isCurrent ? 'current' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+        <strong style="font-size:0.9rem;">${h.city} · ${h.dates}</strong>
+        <span class="badge ${h.breakfast === '含早餐' ? 'badge-positive' : 'badge-warning'}" style="padding:2px 8px;font-size:0.72rem;">${h.breakfast}</span>
+      </div>
+      <span style="font-size:0.88rem;color:var(--on-surface);font-weight:700;">${h.name}</span>
+      <span style="font-size:0.78rem;color:var(--on-surface-variant);">预算/卡别：${h.price}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderBadgeWall() {
+  const grid = document.getElementById('badge-grid');
+  const status = document.getElementById('badge-wall-status');
+  if (!grid) return;
+
+  if (status) {
+    status.textContent = '已点亮 ' + appState.completedBadges.length + ' / ' + DAYS_DATA.length + ' 枚';
+  }
+
+  grid.innerHTML = DAYS_DATA.map(function(d) {
+    const unlocked = appState.completedBadges.indexOf(d.day) !== -1;
+    return `<div class="sticker-card ${unlocked ? 'unlocked' : 'locked'}" role="button" tabindex="0" onclick="jumpToDayFromWall(${d.day})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToDayFromWall(${d.day});}">
+      <div class="sticker-icon-wrap">${getStickerSvg(d.mission.stickerKey, 52)}</div>
+      <span class="label-kicker">DAY ${d.day} · ${d.cityLabel}</span>
+      <strong style="font-size:0.95rem;color:var(--on-surface);">${d.mission.badgeName}</strong>
+      <span style="font-size:0.8rem;color:var(--on-surface-variant);line-height:1.4;">${d.mission.task}</span>
+      <button type="button" class="btn ${unlocked ? 'btn-positive' : 'btn-soft'} btn-sm" style="margin-top:auto;" onclick="event.stopPropagation();toggleDayBadge(${d.day})">
+        ${unlocked ? '已收集' : '点亮勋章'}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function renderFoodFilterButtons() {
+  const cats = ['all', 'gz', 'xx', 'zjj', 'cs'];
+  cats.forEach(function(c) {
+    const btn = document.getElementById('food-btn-' + c);
+    if (btn) {
+      if (appState.activeFoodFilter === c) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+}
+
+function renderFoodGrid() {
+  const grid = document.getElementById('food-grid');
+  if (!grid) return;
+
+  const list = FOOD_DATA.filter(function(f) {
+    return appState.activeFoodFilter === 'all' || f.city === appState.activeFoodFilter;
+  });
+
+  grid.innerHTML = list.map(function(f) {
+    const eaten = appState.eatenFoods.indexOf(f.id) !== -1;
+    return `<article class="food-card">
+      <div>
+        <div class="food-card-top">
+          <span class="badge badge-grape">${f.area}</span>
+          <span class="badge badge-sky">${f.kidTag}</span>
+        </div>
+        <h3 class="card-title" style="margin-top:var(--space-sm);">${f.name}</h3>
+        <p style="margin:6px 0 4px 0;font-weight:700;font-size:0.92rem;color:var(--primary);">招牌必点：${f.dish}</p>
+        <p style="margin:0;font-size:0.9rem;color:var(--on-surface-variant);">${f.note}</p>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn ${eaten ? 'btn-positive' : 'btn-soft'} btn-sm" onclick="toggleFoodEaten('${f.id}')">
+          <i data-lucide="${eaten ? 'check' : 'heart'}" width="15" height="15" aria-hidden="true"></i>
+          ${eaten ? '已品尝打卡！' : '加入必吃清单'}
+        </button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderPackFilterButtons() {
+  const cats = ['all', 'docs', 'clothes', 'kid', 'gear'];
+  cats.forEach(function(c) {
+    const btn = document.getElementById('pack-cat-' + c);
+    if (btn) {
+      if (appState.activePackCat === c) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+}
+
+function renderPackingList() {
+  const listEl = document.getElementById('packing-list');
+  if (!listEl) return;
+
+  const allItems = getAllPackingItems();
+  const filtered = allItems.filter(function(item) {
+    return appState.activePackCat === 'all' || item.cat === appState.activePackCat;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<p style="color:var(--on-surface-variant);padding:var(--space-md);text-align:center;">该分类暂无物品，可在下方新增自定义物品。</p>`;
+    return;
+  }
+
+  const catNames = { docs: `证件金融`, clothes: `双季衣物`, kid: `8岁宝贝`, gear: `医药数码` };
+
+  listEl.innerHTML = filtered.map(function(item) {
+    const isChecked = appState.packedItems.indexOf(item.id) !== -1;
+    const isCustom = item.id.indexOf('custom_') === 0;
+    return `<div class="pack-item ${isChecked ? 'checked' : ''}">
+      <button type="button" class="pack-check-btn" onclick="togglePackItem('${item.id}')">
+        <span class="check-circle" aria-hidden="true">${isChecked ? '✓' : ''}</span>
+        <span class="pack-label">${escapeHtml(item.text)}</span>
+      </button>
+      <div style="display:flex;align-items:center;gap:var(--space-xs);">
+        <span class="badge" style="font-size:0.72rem;padding:2px 8px;">${catNames[item.cat] || '其他'}</span>
+        ${isCustom ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:30px;padding:2px 8px;" aria-label="删除自定义物品" onclick="deleteCustomPackItem('${item.id}')">×</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* =========================================================
+   INTERACTION HANDLERS (Hoisted Function Declarations)
+   ========================================================= */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function setCityFilter(city) {
+  appState.activeCity = city;
+  const matching = DAYS_DATA.filter(function(d) {
+    return city === 'all' || d.cityId === city;
+  });
+  if (matching.length > 0 && !matching.some(function(d) { return d.day === appState.activeDay; })) {
+    appState.activeDay = matching[0].day;
+  }
+  renderCityFilterButtons();
+  renderDayStrip();
+  renderDayDetail();
+  renderHotelLedger();
+  refreshIcons();
+  persistState();
+}
+
+function jumpToCity(city, dayNum) {
+  appState.activeCity = city;
+  appState.activeDay = dayNum;
+  renderCityFilterButtons();
+  renderDayStrip();
+  renderDayDetail();
+  renderHotelLedger();
+  refreshIcons();
+  persistState();
+  scrollToSection('itinerary-section');
+}
+
+function selectDay(dayNum) {
+  appState.activeDay = dayNum;
+  renderDayStrip();
+  renderDayDetail();
+  renderHotelLedger();
+  refreshIcons();
+  persistState();
+}
+
+function jumpToDayFromWall(dayNum) {
+  appState.activeCity = 'all';
+  appState.activeDay = dayNum;
+  renderCityFilterButtons();
+  renderDayStrip();
+  renderDayDetail();
+  renderHotelLedger();
+  refreshIcons();
+  persistState();
+  scrollToSection('itinerary-section');
+}
+
+function toggleDayBadge(dayNum) {
+  const idx = appState.completedBadges.indexOf(dayNum);
+  if (idx === -1) {
+    appState.completedBadges.push(dayNum);
+  } else {
+    appState.completedBadges.splice(idx, 1);
+  }
+  renderKpis();
+  renderDayStrip();
+  renderDayDetail();
+  renderPassport();
+  renderBadgeWall();
+  refreshIcons();
+  persistState();
+}
+
+function updateDayNote(dayNum, val) {
+  appState.dayNotes[dayNum] = val;
+  persistState();
+}
+
+function setFoodFilter(cat) {
+  appState.activeFoodFilter = cat;
+  renderFoodFilterButtons();
+  renderFoodGrid();
+  refreshIcons();
+  persistState();
+}
+
+function toggleFoodEaten(foodId) {
+  const idx = appState.eatenFoods.indexOf(foodId);
+  if (idx === -1) {
+    appState.eatenFoods.push(foodId);
+  } else {
+    appState.eatenFoods.splice(idx, 1);
+  }
+  renderKpis();
+  renderFoodGrid();
+  refreshIcons();
+  persistState();
+}
+
+function setPackCategory(cat) {
+  appState.activePackCat = cat;
+  renderPackFilterButtons();
+  renderPackingList();
+  persistState();
+}
+
+function togglePackItem(itemId) {
+  const idx = appState.packedItems.indexOf(itemId);
+  if (idx === -1) {
+    appState.packedItems.push(itemId);
+  } else {
+    appState.packedItems.splice(idx, 1);
+  }
+  renderKpis();
+  renderPackingList();
+  persistState();
+}
+
+function addCustomPackItem(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById('new-pack-input');
+  const catSel = document.getElementById('new-pack-cat');
+  const msg = document.getElementById('pack-form-msg');
+  if (!input || !catSel) return;
+
+  const text = input.value.trim();
+  if (!text) {
+    if (msg) msg.textContent = '请先输入要携带的物品名称再添加哦。';
+    return;
+  }
+
+  const newItem = {
+    id: 'custom_' + Date.now(),
+    cat: catSel.value,
+    text: text
+  };
+  if (!Array.isArray(appState.customPackingItems)) {
+    appState.customPackingItems = [];
+  }
+  appState.customPackingItems.push(newItem);
+  input.value = '';
+  if (msg) msg.textContent = '已加入清单：' + text;
+
+  renderKpis();
+  renderPackingList();
+  persistState();
+}
+
+function deleteCustomPackItem(itemId) {
+  appState.customPackingItems = appState.customPackingItems.filter(function(it) { return it.id !== itemId; });
+  appState.packedItems = appState.packedItems.filter(function(id) { return id !== itemId; });
+  renderKpis();
+  renderPackingList();
+  persistState();
+}
+
+function resetPackingChecklist(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = '再点一次确认清空';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = '清空勾选';
+  appState.packedItems = [];
+  renderKpis();
+  renderPackingList();
+  persistState();
+}
+
+function exportJournalTxt() {
+  const lines = [];
+  lines.push('=== 2026 跨年中国亲子探险手帐（广州·凤凰·芙蓉镇·张家界·长沙） ===');
+  lines.push('已集齐探险勋章：' + appState.completedBadges.length + ' / ' + DAYS_DATA.length);
+  lines.push('');
+  DAYS_DATA.forEach(function(d) {
+    const done = appState.completedBadges.indexOf(d.day) !== -1 ? '[已集章]' : '[未打卡]';
+    const note = appState.dayNotes[d.day] ? ' ｜ 宝贝手帐：' + appState.dayNotes[d.day] : '';
+    lines.push('DAY ' + d.day + ' (' + d.date + ') ' + d.cityLabel + ' ' + done + ' - ' + d.mission.badgeName + note);
+  });
+  lines.push('');
+  lines.push('=== 已打卡美食 ===');
+  FOOD_DATA.forEach(function(f) {
+    if (appState.eatenFoods.indexOf(f.id) !== -1) {
+      lines.push('- ' + f.name + '（' + f.area + '）');
+    }
+  });
+  lines.push('');
+  lines.push('=== 行李打包状态 ===');
+  getAllPackingItems().forEach(function(item) {
+    const mark = appState.packedItems.indexOf(item.id) !== -1 ? '[x]' : '[ ]';
+    lines.push(mark + ' ' + item.text);
+  });
+
+  const content = lines.join('\n');
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'china-2026-family-journal.txt'
+    });
+  }
+}
+
+/* =========================================================
+   INITIALIZATION
+   ========================================================= */
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, appState, saved);
+        if (!Array.isArray(appState.completedBadges)) appState.completedBadges = [];
+        if (!Array.isArray(appState.eatenFoods)) appState.eatenFoods = [];
+        if (!Array.isArray(appState.packedItems)) appState.packedItems = [];
+        if (!Array.isArray(appState.customPackingItems)) appState.customPackingItems = [];
+        if (!appState.dayNotes || typeof appState.dayNotes !== 'object') appState.dayNotes = {};
+      }
+    }
+  } catch (err) {
+    // Fallback to clean initial state
+  }
+
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
